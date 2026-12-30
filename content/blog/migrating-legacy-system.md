@@ -24,9 +24,9 @@ In this guide, we will use a **front-end React codebase** as our concrete exampl
 
 In many aging codebases, roughly **40% of automated tests rely heavily on mocking** internal code. On paper, your team has high test coverage. In reality, your business is paying a steep "fragility tax" that shows up in three costly ways:
 
-* **False Positives:** Automated checks stay green while real customer workflows break in production.
-* **Operational Rigidity:** A small tweak to a rule or screen shatters dozens of unrelated test files.
-* **Developer Burnout:** Engineers avoid improving old code because every refactor triggers days of fixing brittle tests.
+- **False Positives:** Automated checks stay green while real customer workflows break in production.
+- **Operational Rigidity:** A small tweak to a rule or screen shatters dozens of unrelated test files.
+- **Developer Burnout:** Engineers avoid improving old code because every refactor triggers days of fixing brittle tests.
 
 ### The Root Cause: Implementation Leakage
 
@@ -50,7 +50,7 @@ Editing legacy code without a trustworthy, standardized safety net is simply gue
 
 1. **Practice Minimum Mocking:** Treat mocks as a last resort, not a default habit. Only simulate external boundaries you do not control—such as intercepting network requests at the edge (using tools like Mock Service Worker on the front end) or isolating external third-party vendors like payment gateways on the back end. Everything inside your application should run for real.
 2. **Never Mock Business Logic:** This is the most common—and most expensive—mistake in legacy suites. When a test mocks internal hooks, service functions, or domain calculations, it stops verifying whether your software actually works and merely confirms that your fake data returned what you told it to return. If your pricing rule, discount formula, or subscription check is mocked out, a critical revenue bug can sail straight into production with 100% passing tests.
-3. **Test Actual Business Logic and Real Behavior:** Focus assertions on *what* the software achieves for the user or business—not *how* internal variables or functions are wired together. Feed real inputs into your actual business rules and verify the observable outcome (e.g., clicking a button updates the screen for a free-tier user, or an API endpoint enforces real billing permissions).
+3. **Test Actual Business Logic and Real Behavior:** Focus assertions on _what_ the software achieves for the user or business—not _how_ internal variables or functions are wired together. Feed real inputs into your actual business rules and verify the observable outcome (e.g., clicking a button updates the screen for a free-tier user, or an API endpoint enforces real billing permissions).
 4. **Lock In Characterization Tests as Your Baseline:** Before modifying a legacy module, record its exact current behavior across all real-world scenarios and edge cases. Because these tests verify real behavior at the outer boundary rather than internal wiring, they stay green while you reorganize the code underneath—proving zero regressions.
 5. **Enforce One Standard Across the Codebase:** Document these testing rules clearly so every developer writes to the same bar. Consistent test quality eliminates guesswork during code reviews and gives leadership genuine confidence in every release.
 
@@ -60,12 +60,12 @@ Editing legacy code without a trustworthy, standardized safety net is simply gue
 
 Once your standardized, boundary-level tests are locked in and passing, you can safely untangle the legacy module using **Separation of Concerns**—giving every part of your software one clear job. Because this blueprint is framework-agnostic, the exact same four layers upgrade both your front end and your back end:
 
-| Architectural Layer | Front-End Example (React) | Back-End Migration Equivalent | Business Payoff |
-|---|---|---|---|
-| **Adapters** | Handle API calls and map raw server responses into clean models. | Handle databases, payment gateways, and third-party APIs. | Swap vendors, databases, or cloud services without rewriting core logic. |
-| **Services (The "Brain")** | Hold client-side business rules in pure, isolated functions. | Hold core domain rules (pricing, workflows, validations). | Actual business logic is tested directly with zero mocks and reused across platforms. |
-| **Orchestration Layer** | Repository & UseCase Hooks that manage state and data flow. | UseCase orchestrators & Data Repositories. | Centralizes complex operations and eliminates tangled dependencies. |
-| **Outer Layer** | Pure UI View components focused strictly on display and clicks. | Thin API Controllers / Endpoints. | Redesign interfaces or upgrade frameworks without risking business rules. |
+| Architectural Layer        | Front-End Example (React)                                        | Back-End Migration Equivalent                             | Business Payoff                                                                       |
+| -------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Adapters**               | Handle API calls and map raw server responses into clean models. | Handle databases, payment gateways, and third-party APIs. | Swap vendors, databases, or cloud services without rewriting core logic.              |
+| **Services (The "Brain")** | Hold client-side business rules in pure, isolated functions.     | Hold core domain rules (pricing, workflows, validations). | Actual business logic is tested directly with zero mocks and reused across platforms. |
+| **Orchestration Layer**    | Repository & UseCase Hooks that manage state and data flow.      | UseCase orchestrators & Data Repositories.                | Centralizes complex operations and eliminates tangled dependencies.                   |
+| **Outer Layer**            | Pure UI View components focused strictly on display and clicks.  | Thin API Controllers / Endpoints.                         | Redesign interfaces or upgrade frameworks without risking business rules.             |
 
 When your actual business logic lives in pure **Service** and **Adapter** functions, testing becomes effortless: the same inputs always produce the exact same outputs, requiring zero DOM setup, zero database hacks, and zero mocks. Cognitive load drops, and **new developers onboard in days instead of months**.
 
@@ -81,19 +81,19 @@ The biggest mistake teams make with AI is treating it like an unguided code gene
 
 To solve this, **our internal engineering team built custom Claude Skills** specifically designed to execute this modernization playbook end-to-end. Think of these Skills as battle-tested, reusable playbooks that teach Claude our exact engineering and testing standards before it touches a single line of code:
 
-* **Test Quality Standardization Skills:** Encode our minimum-mocking rules directly into Claude—instructing it to never mock business logic, identify untested user paths, and generate boundary-level characterization tests *before* any refactoring starts.
-* **Legacy Analysis & Mapping Skills:** Scan tangled repositories to uncover hidden dependencies and recommend the safest module-by-module migration sequence.
-* **Architecture & Refactoring Skills:** Teach Claude our exact layered blueprint so it consistently splits monolithic React components (or back-end controllers) into clean Adapters, Services, UseCases, and Pure Views.
+- **Test Quality Standardization Skills:** Encode our minimum-mocking rules directly into Claude—instructing it to never mock business logic, identify untested user paths, and generate boundary-level characterization tests _before_ any refactoring starts.
+- **Legacy Analysis & Mapping Skills:** Scan tangled repositories to uncover hidden dependencies and recommend the safest module-by-module migration sequence.
+- **Architecture & Refactoring Skills:** Teach Claude our exact layered blueprint so it consistently splits monolithic React components (or back-end controllers) into clean Adapters, Services, UseCases, and Pure Views.
 
 Because our internal team engineered and refined these Skills on real-world modernization work, AI stops acting like an unpredictable assistant and becomes a repeatable modernization engine that follows clean architecture to the letter.
 
 ### Setting Up Processes to Monitor Quality
 
-Speed only pays off if quality stays high—otherwise, you are just generating *new* legacy code faster. Smart companies pair AI-accelerated upgrades with strict **quality-monitoring processes**:
+Speed only pays off if quality stays high—otherwise, you are just generating _new_ legacy code faster. Smart companies pair AI-accelerated upgrades with strict **quality-monitoring processes**:
 
-* **Automated Quality Gates (CI/CD):** Every AI-assisted change must pass standardized characterization tests, static analysis, type checks, and security scans before merging.
-* **Human-in-the-Loop Reviews:** Engineers stay in control—verifying that baseline tests cover real business behavior first, then reviewing refactored diffs to confirm business logic remains pure and unmocked.
-* **Measurable Health Metrics:** Track concrete indicators across each sprint—such as the drop in mocked tests, regression rates, code complexity, and deployment frequency—so business owners see tangible ROI rather than guesswork.
+- **Automated Quality Gates (CI/CD):** Every AI-assisted change must pass standardized characterization tests, static analysis, type checks, and security scans before merging.
+- **Human-in-the-Loop Reviews:** Engineers stay in control—verifying that baseline tests cover real business behavior first, then reviewing refactored diffs to confirm business logic remains pure and unmocked.
+- **Measurable Health Metrics:** Track concrete indicators across each sprint—such as the drop in mocked tests, regression rates, code complexity, and deployment frequency—so business owners see tangible ROI rather than guesswork.
 
 ---
 
